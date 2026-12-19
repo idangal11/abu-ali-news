@@ -75,9 +75,16 @@ function norm(p) {
     const u = (s.medium_large || s.large || s.full || m).source_url || m.source_url;
     if (/^https:\/\//.test(u)) img = u;
   }
-  const title = text(p.title && p.title.rendered);
+  let title = text(p.title && p.title.rendered);
   let body = text(p.content && p.content.rendered);
   if (body === title) body = '';
+  // Many flashes put only a lead-in in the title ("דרום לבנון:") and the news
+  // itself in the body. Join them so every headline says what happened.
+  if (body && (/[:：]\s*$/.test(title) || title.length < 25)) {
+    const paras = body.split(/\n\s*\n/);
+    title = (title + ' ' + paras[0].replace(/\s*\n\s*/g, ' ')).trim();
+    body = paras.slice(1).join('\n\n').trim();
+  }
   return {id: p.id, d: new Date(p.date_gmt + 'Z'), title, body, img, link: safeLink(p.link)};
 }
 async function posts(cat, page, per, extra) {
