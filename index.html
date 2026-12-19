@@ -160,10 +160,24 @@ button,input{font:inherit}
     u.searchParams.set('_embed', 'wp:featuredmedia');
     u.searchParams.set('_fields', 'id,date_gmt,link,title,content,featured_media,_links,_embedded');
     if (search) u.searchParams.set('search', search);
-    const r = await fetch(u);
-    if (r.status === 400 && pg > 1) return {posts: [], pages: pg - 1};
-    if (!r.ok) throw new Error(r.status);
-    return {posts: await r.json(), pages: +r.headers.get('X-WP-TotalPages') || 1};
+    // The site's server sends a broken CORS header to other origins, so load
+    // the WordPress REST API as JSONP (a script tag) instead of fetch().
+    const cb = '__aae' + Date.now() + Math.floor(Math.random() * 1e6);
+    u.searchParams.set('_jsonp', cb);
+    const data = await new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      const done = (fn, v) => { clearTimeout(timer); delete window[cb]; s.remove(); fn(v); };
+      const timer = setTimeout(() => done(reject, new Error('timeout')), 15000);
+      window[cb] = d => done(resolve, d);
+      s.addEventListener('error', () => done(reject, new Error('load')));
+      s.src = u.toString();
+      document.head.append(s);
+    });
+    if (!Array.isArray(data)) {
+      if (pg > 1) return {posts: [], more: false};
+      throw new Error('bad response');
+    }
+    return {posts: data, more: data.length === PER};
   }
 
   function stamp() {
@@ -176,11 +190,11 @@ button,input{font:inherit}
     if (reset) { page = 1; seen = new Set(); pending = []; feed.replaceChildren(); newbar.classList.remove('on'); state.textContent = 'טוען…'; state.hidden = false; }
     moreBtn.hidden = true;
     try {
-      const {posts, pages} = await get(page);
+      const {posts, more} = await get(page);
       posts.forEach(p => { if (!seen.has(p.id)) { seen.add(p.id); feed.append(card(p)); } });
       state.hidden = feed.children.length > 0;
       if (!feed.children.length) state.textContent = search ? 'לא נמצאו תוצאות.' : 'אין כרגע מבזקים.';
-      moreBtn.hidden = page >= pages;
+      moreBtn.hidden = !more;
       stamp();
     } catch (e) {
       state.hidden = false;
