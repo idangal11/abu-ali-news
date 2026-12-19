@@ -92,7 +92,7 @@ const timeTag = p => `${hhmm.format(p.d)} · ${rel(p.d)}`;
 const mediaHtml = (p, eager) => `<div class="media">${p.img ? `<img src="${esc(p.img)}" alt="" loading="${eager ? 'eager' : 'lazy'}" onerror="this.remove()">` : '<span class="mmark">מבזק</span>'}</div>`;
 const cardHtml = p => {
   const c = COLORS[colorI++ % COLORS.length];
-  return `<article class="card ${c}">${mediaHtml(p)}<div class="body"><span><span class="tag">${esc(timeTag(p))}</span></span><h3><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(clip(p.title, 160))}</a></h3>${p.body ? `<p>${esc(clip(p.body, 260))}</p>` : ''}<p class="by">${esc(hhmm.format(p.d))} · ${esc(rel(p.d))}</p></div></article>`;
+  return `<article class="card ${c}">${mediaHtml(p)}<div class="body"><span><span class="tag">${esc(hhmm.format(p.d))}</span></span><h3><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(clip(p.title, 160))}</a></h3>${p.body ? `<p>${esc(clip(p.body, 260))}</p>` : ''}<p class="by">${esc(hhmm.format(p.d))} · ${esc(rel(p.d))}</p></div></article>`;
 };
 const hitHtml = p => `<a class="hit ${COLORS[colorI++ % COLORS.length]}" href="${esc(p.link)}" target="_blank" rel="noopener"><b>${esc(clip(p.title, 140))}</b><span>${esc(timeTag(p))}${p.body ? ' · ' + esc(clip(p.body.replace(/\n+/g, ' '), 120)) : ''}</span></a>`;
 
@@ -143,7 +143,7 @@ setFP();
 async function loadFeatures() {
   try {
     const f = await posts(FEATURES, 1, 4);
-    $('features').innerHTML = f.map(p => `<a class="ivc" href="${esc(p.link)}" target="_blank" rel="noopener"><span class="ivpic"><b>א״ע</b>${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span><span class="ivwho">${esc(dshort.format(p.d))}</span><span class="ivti">${esc(clip(p.title, 140))}</span><span class="ivgo">לקריאת הכתבה</span></a>`).join('');
+    $('features').innerHTML = f.map(p => `<a class="ivc" href="${esc(p.link)}" target="_blank" rel="noopener">${p.img ? `<span class="ivpic"><img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>` : ''}<span class="ivwho">${esc(dshort.format(p.d))}</span><span class="ivti">${esc(clip(p.title, 140))}</span><span class="ivgo">לקריאת הכתבה</span></a>`).join('');
   } catch (e) { document.querySelector('.iv').hidden = true; }
 }
 async function loadStats() {
