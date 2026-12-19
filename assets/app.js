@@ -20,7 +20,6 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 const tz = 'Asia/Jerusalem';
 const hhmm = new Intl.DateTimeFormat('he-IL', {timeZone: tz, hour: '2-digit', minute: '2-digit'});
 const dshort = new Intl.DateTimeFormat('he-IL', {timeZone: tz, day: 'numeric', month: 'short', year: 'numeric'});
-const rtf = new Intl.RelativeTimeFormat('he', {numeric: 'auto'});
 
 // WordPress HTML -> plain text. Never inserted as HTML; always passed through esc().
 function text(html) {
@@ -33,8 +32,8 @@ const safeLink = u => /^https:\/\/abualiexpress\.com\//.test(u || '') ? u : 'htt
 function rel(d) {
   const s = (Date.now() - d) / 1000;
   if (s < 60) return 'עכשיו';
-  if (s < 3600) return rtf.format(-Math.round(s / 60), 'minute');
-  if (s < 86400) return rtf.format(-Math.round(s / 3600), 'hour');
+  if (s < 3600) { const m = Math.round(s / 60); return m === 1 ? 'לפני דקה' : `לפני ${m} דק׳`; }
+  if (s < 86400) { const h = Math.round(s / 3600); return h === 1 ? 'לפני שעה' : h === 2 ? 'לפני שעתיים' : `לפני ${h} שעות`; }
   return dshort.format(d);
 }
 function gem(n){const L=[[400,'ת'],[300,'ש'],[200,'ר'],[100,'ק'],[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']];let r='';
@@ -93,7 +92,7 @@ const timeTag = p => `${hhmm.format(p.d)} · ${rel(p.d)}`;
 const mediaHtml = (p, eager) => `<div class="media">${p.img ? `<img src="${esc(p.img)}" alt="" loading="${eager ? 'eager' : 'lazy'}" onerror="this.remove()">` : '<span class="mmark">מבזק</span>'}</div>`;
 const cardHtml = p => {
   const c = COLORS[colorI++ % COLORS.length];
-  return `<article class="card ${c}">${mediaHtml(p)}<div class="body"><span><span class="tag">${esc(timeTag(p))}</span></span><h3><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(clip(p.title, 160))}</a></h3>${p.body ? `<p>${esc(clip(p.body, 260))}</p>` : ''}<p class="by">מקור: אבו עלי אקספרס · ${esc(rel(p.d))}</p></div></article>`;
+  return `<article class="card ${c}">${mediaHtml(p)}<div class="body"><span><span class="tag">${esc(timeTag(p))}</span></span><h3><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(clip(p.title, 160))}</a></h3>${p.body ? `<p>${esc(clip(p.body, 260))}</p>` : ''}<p class="by">${esc(hhmm.format(p.d))} · ${esc(rel(p.d))}</p></div></article>`;
 };
 const hitHtml = p => `<a class="hit ${COLORS[colorI++ % COLORS.length]}" href="${esc(p.link)}" target="_blank" rel="noopener"><b>${esc(clip(p.title, 140))}</b><span>${esc(timeTag(p))}${p.body ? ' · ' + esc(clip(p.body.replace(/\n+/g, ' '), 120)) : ''}</span></a>`;
 
@@ -105,7 +104,7 @@ function renderTop(list) {
   $('leadmedia').innerHTML = mediaHtml(lead, true);
   $('date').textContent = dateLine(lead.d) + '  |  ' + hhmm.format(lead.d);
   $('headline').textContent = clip(lead.title, 200);
-  $('sub').textContent = clip(lead.body, 420);
+  $('sub').textContent = clip(lead.body, 300);
   $('byl').textContent = 'מקור: אבו עלי אקספרס · ' + rel(lead.d);
   $('leadlinks').innerHTML = `<div class="links"><a class="v" href="${esc(lead.link)}" target="_blank" rel="noopener">לפוסט המלא</a></div>`;
   $('hot').innerHTML = rest.slice(0, 3).map(p => `<li><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(clip(p.title, 110))}</a></li>`).join('');
