@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אבו עלי אקספרס | מבזקים חיים</title>
+<meta name="description" content="המבזקים האחרונים של אבו עלי אקספרס, מתעדכנים אוטומטית.">
+<meta property="og:title" content="אבו עלי אקספרס | מבזקים חיים">
+<meta property="og:description" content="המבזקים האחרונים של אבו עלי אקספרס, מתעדכנים אוטומטית.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%23e6261f' stroke-width='6'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--top:light-dark(#f0eee6,#34332f);--bg:light-dark(#faf9f5,#262624);--ink:light-dark(#1f1e1d,#f0eee6);--mut:light-dark(#5e5d59,#b0aea5);--card:light-dark(#fff,#30302e);--line:light-dark(#e3e0d6,#3e3e3a);--red:#e6261f;--amber:#ffb400}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Heebo,Rubik,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:760px;margin:0 auto;padding-inline:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.top{background:var(--top);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px;line-height:1.1;text-decoration:none}
+.ring{width:24px;height:24px;border-radius:50%;border:6px solid var(--red);flex:none}
+.live{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--red);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+button,input{font:inherit}
+.btn{min-height:40px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;padding:0 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.tools{display:flex;gap:8px;padding-block:14px;flex-wrap:wrap;align-items:center}
+.tabs{display:flex;gap:6px}
+.tab{min-height:40px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:15px;padding:0 14px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.search{flex:1 1 200px;display:flex}
+.search input{width:100%;min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font-size:15px}
+.newbar{display:none;width:100%;margin-bottom:10px}
+.newbar.on{display:block}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;border-inline-start:5px solid var(--red)}
+.item.fresh{animation:flash 2.5s ease-out}
+@keyframes flash{from{background:color-mix(in srgb,var(--amber) 35%,var(--card))}}
+.body{padding:14px 16px}
+.meta{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--mut);margin-bottom:4px}
+.meta b{color:var(--red);font-weight:800;font-size:15px}
+.item h2{font-size:20px;line-height:1.3;font-weight:800;margin:0}
+.item p{margin:8px 0 0;white-space:pre-line;color:var(--ink)}
+.item .pic{width:100%;max-height:420px;object-fit:cover;background:var(--line)}
+.more{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--mut)}
+.state{color:var(--mut);text-align:center;padding:30px 0}
+.foot{display:flex;justify-content:center;padding:18px 0 40px}
+.credit{font-size:13px;color:var(--mut);text-align:center;padding-bottom:30px}
+@media (min-width:700px){.item h2{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="./"><span class="ring" aria-hidden="true"></span>אבו עלי אקספרס · מבזקים</a>
+    <div class="live"><span class="dot" aria-hidden="true"></span><span id="upd">טוען…</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="tools">
+    <div class="tabs" role="group" aria-label="סוג תוכן">
+      <button class="tab" type="button" data-cat="192" aria-pressed="true">מבזקים</button>
+      <button class="tab" type="button" data-cat="9937" aria-pressed="false">כתבות שיא</button>
+    </div>
+    <form class="search" id="sform" role="search">
+      <label class="sr" for="q">חיפוש</label>
+      <input id="q" type="search" placeholder="חיפוש: חזבאללה, עזה, איראן…">
+    </form>
+  </div>
+  <button class="btn newbar" id="newbar" type="button"></button>
+  <ol class="feed" id="feed" aria-live="polite"></ol>
+  <p class="state" id="state">טוען מבזקים…</p>
+  <div class="foot"><button class="btn ghost" id="moreBtn" type="button" hidden>עוד מבזקים</button></div>
+  <p class="credit">התוכן נמשך בזמן אמת מהאתר <a href="https://abualiexpress.com/" target="_blank" rel="noopener">abualiexpress.com</a>. כל הזכויות שמורות לאבו עלי אקספרס.</p>
+</main>
+<script>
+(() => {
+  const API = 'https://abualiexpress.com/wp-json/wp/v2/posts';
+  const PER = 20, POLL = 60000, DEFAULT_IMG = 2160;
+  const feed = document.getElementById('feed'), state = document.getElementById('state');
+  const moreBtn = document.getElementById('moreBtn'), newbar = document.getElementById('newbar');
+  const upd = document.getElementById('upd'), q = document.getElementById('q');
+  let cat = '192', search = '', page = 1, seen = new Set(), pending = [], lastOk = null, busy = false;
+
+  const tz = 'Asia/Jerusalem';
+  const fmtTime = new Intl.DateTimeFormat('he-IL', {timeZone: tz, hour: '2-digit', minute: '2-digit'});
+  const fmtDay = new Intl.DateTimeFormat('he-IL', {timeZone: tz, day: 'numeric', month: 'long'});
+  const rtf = new Intl.RelativeTimeFormat('he', {numeric: 'auto'});
+  const dayKey = d => d.toLocaleDateString('en-CA', {timeZone: tz});
+
+  function rel(d) {
+    const s = (Date.now() - d) / 1000;
+    if (s < 60) return 'עכשיו';
+    if (s < 3600) return rtf.format(-Math.round(s / 60), 'minute');
+    if (s < 86400) return rtf.format(-Math.round(s / 3600), 'hour');
+    return fmtDay.format(d);
+  }
+
+  // Turn WordPress HTML into safe plain text (never inserted as HTML).
+  function text(html) {
+    const doc = new DOMParser().parseFromString(
+      (html || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n\n'), 'text/html');
+    return (doc.body.textContent || '').replace(/^\s*##\s*$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function imgOf(p) {
+    if (p.featured_media === DEFAULT_IMG) return null;
+    const m = p._embedded && p._embedded['wp:featuredmedia'] && p._embedded['wp:featuredmedia'][0];
+    if (!m || !m.source_url) return null;
+    const s = m.media_details && m.media_details.sizes || {};
+    const url = (s.medium_large || s.large || s.full || m).source_url || m.source_url;
+    return /^https:\/\//.test(url) ? url : null;
+  }
+
+  function card(p, fresh) {
+    const li = document.createElement('li');
+    li.className = 'item' + (fresh ? ' fresh' : '');
+    const d = new Date(p.date_gmt + 'Z');
+    const src = imgOf(p);
+    if (src) {
+      const im = document.createElement('img');
+      im.className = 'pic'; im.loading = 'lazy'; im.alt = ''; im.src = src;
+      im.addEventListener('error', () => im.remove());
+      li.append(im);
+    }
+    const b = document.createElement('div'); b.className = 'body';
+    const meta = document.createElement('div'); meta.className = 'meta';
+    const t = document.createElement('b'); t.textContent = fmtTime.format(d);
+    const r = document.createElement('time'); r.dateTime = d.toISOString(); r.dataset.ts = d.getTime(); r.textContent = rel(d);
+    meta.append(t, r);
+    const title = text(p.title.rendered);
+    const h = document.createElement('h2'); h.textContent = title;
+    b.append(meta, h);
+    let body = text(p.content.rendered);
+    if (body && body !== title) {
+      if (body.length > 600) body = body.slice(0, 600).replace(/\s+\S*$/, '') + '…';
+      const para = document.createElement('p'); para.textContent = body; b.append(para);
+    }
+    if (/^https:\/\/abualiexpress\.com\//.test(p.link)) {
+      const a = document.createElement('a'); a.className = 'more'; a.href = p.link;
+      a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'לפוסט המלא באתר ←';
+      b.append(a);
+    }
+    li.append(b);
+    return li;
+  }
+
+  async function get(pg) {
+    const u = new URL(API);
+    u.searchParams.set('categories', cat);
+    u.searchParams.set('per_page', PER);
+    u.searchParams.set('page', pg);
+    u.searchParams.set('_embed', 'wp:featuredmedia');
+    u.searchParams.set('_fields', 'id,date_gmt,link,title,content,featured_media,_links,_embedded');
+    if (search) u.searchParams.set('search', search);
+    const r = await fetch(u);
+    if (r.status === 400 && pg > 1) return {posts: [], pages: pg - 1};
+    if (!r.ok) throw new Error(r.status);
+    return {posts: await r.json(), pages: +r.headers.get('X-WP-TotalPages') || 1};
+  }
+
+  function stamp() {
+    lastOk = new Date();
+    upd.textContent = 'עודכן ' + fmtTime.format(lastOk);
+  }
+
+  async function load(reset) {
+    if (busy) return; busy = true;
+    if (reset) { page = 1; seen = new Set(); pending = []; feed.replaceChildren(); newbar.classList.remove('on'); state.textContent = 'טוען…'; state.hidden = false; }
+    moreBtn.hidden = true;
+    try {
+      const {posts, pages} = await get(page);
+      posts.forEach(p => { if (!seen.has(p.id)) { seen.add(p.id); feed.append(card(p)); } });
+      state.hidden = feed.children.length > 0;
+      if (!feed.children.length) state.textContent = search ? 'לא נמצאו תוצאות.' : 'אין כרגע מבזקים.';
+      moreBtn.hidden = page >= pages;
+      stamp();
+    } catch (e) {
+      state.hidden = false;
+      state.textContent = 'לא הצלחנו לטעון את המבזקים. ננסה שוב בעוד דקה.';
+    }
+    busy = false;
+  }
+
+  async function poll() {
+    if (busy || document.hidden) return;
+    try {
+      const {posts} = await get(1);
+      const fresh = posts.filter(p => !seen.has(p.id) && !pending.some(x => x.id === p.id));
+      if (fresh.length) {
+        pending = fresh.concat(pending);
+        if (window.scrollY < 200) showPending();
+        else { newbar.textContent = pending.length + ' מבזקים חדשים ↑'; newbar.classList.add('on'); }
+      }
+      if (!feed.children.length) load(true); else stamp();
+    } catch (e) {}
+    feed.querySelectorAll('time[data-ts]').forEach(t => { t.textContent = rel(+t.dataset.ts); });
+  }
+
+  function showPending() {
+    for (const p of pending.slice().reverse()) { seen.add(p.id); feed.prepend(card(p, true)); }
+    pending = []; newbar.classList.remove('on'); state.hidden = true;
+  }
+
+  newbar.addEventListener('click', () => { showPending(); window.scrollTo({top: 0, behavior: 'smooth'}); });
+  moreBtn.addEventListener('click', () => { page++; load(false); });
+  document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-pressed', x === b));
+    cat = b.dataset.cat; load(true);
+  }));
+  document.getElementById('sform').addEventListener('submit', e => { e.preventDefault(); search = q.value.trim(); load(true); });
+  q.addEventListener('search', () => { if (!q.value && search) { search = ''; load(true); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+
+  load(true);
+  setInterval(poll, POLL);
+})();
+</script>
+</body>
+</html>
